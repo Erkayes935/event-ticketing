@@ -65,7 +65,7 @@ Designed to handle real-world backend challenges including **race conditions (an
 
 1. **Clone the repository & install dependencies**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Erkayes935/event-ticketing
    cd event-ticketing-api
    composer install
    ```
@@ -89,10 +89,11 @@ Designed to handle real-world backend challenges including **race conditions (an
    REDIS_CLIENT=predis
    ```
 
-3. **Run database migrations**
+3. **Run database migrations & seeders**
    ```bash
-   php artisan migrate
+   php artisan migrate --seed
    ```
+   *(This automatically populates sample events, ticket tiers, and demo accounts: `demo.organizer@example.com` and `demo.customer@example.com` with password `password123`).*
 
 4. **Start the API server & Queue Worker**
    ```bash
@@ -107,3 +108,11 @@ Designed to handle real-world backend challenges including **race conditions (an
    ```bash
    php artisan test --filter=EventTicketingTest
    ```
+---
+
+## 🖥️ Interactive Demo Simulator
+
+Once the server and queue worker are running, open **`http://127.0.0.1:8000`** in your browser to test the full end-to-end flow directly:
+
+1. **Customer Mode:** Browse Redis-cached events, reserve tickets (triggers PostgreSQL row-level lock & 10-minute auto-expire background job), simulate payment, and copy generated ticket codes (`TIX-...`).
+2. **Organizer Mode:** Switch roles with one click to create new events, add ticket tiers, and validate ticket codes at the **Gate Check-in Scanner** (includes duplicate check-in protection).
